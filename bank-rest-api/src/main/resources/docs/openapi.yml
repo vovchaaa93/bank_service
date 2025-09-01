@@ -1,0 +1,115 @@
+openapi: 3.0.0
+info:
+  title: Bank REST API
+  description: API для управления банковскими картами и переводами
+  version: 1.0.0
+  contact:
+    name: Bank API Support
+
+servers:
+  - url: http://localhost:8080/api
+    description: Development server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AuthRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        type:
+          type: string
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+
+    CardRequest:
+      type: object
+      required:
+        - cardNumber
+        - cardHolder
+        - expirationDate
+      properties:
+        cardNumber:
+          type: string
+          minLength: 16
+          maxLength: 16
+        cardHolder:
+          type: string
+          maxLength: 100
+        expirationDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [ACTIVE, BLOCKED, EXPIRED]
+        balance:
+          type: number
+          minimum: 0
+        userId:
+          type: integer
+
+    CardResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        cardNumber:
+          type: string
+        cardHolder:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+        status:
+          type: string
+        balance:
+          type: number
+        userId:
+          type: integer
+
+    TransferRequest:
+      type: object
+      required:
+        - fromCardNumber
+        - toCardNumber
+        - amount
+      properties:
+        fromCardNumber:
+          type: string
+          minLength: 16
+          maxLength: 16
+        toCardNumber:
+          type: string
+          minLength: 16
+          maxLength: 16
+        amount:
+          type: number
+          minimum: 0.01
+          maximum: 1000000
+        description:
+          type: string
+          maxLength: 255
+
+security:
+  - bearerAuth: []

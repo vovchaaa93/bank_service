@@ -1,0 +1,75 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: bank-app
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ROLE_USER
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: ROLE_ADMIN
+
+        - insert:
+            tableName: users
+            columns:
+              username: admin
+              password: $2a$10$r3xPKMnGkh/4qGZKMJcZW.ZZ5B5UdVB6Uu7sJUKFi2Lp6t8X1cILa
+              email: admin@bank.com
+              first_name: Admin
+              last_name: User
+              created_at: NOW()
+              updated_at: NOW()
+
+        - insert:
+            tableName: user_roles
+            columns:
+              user_id: 1
+              role_id: 2
+
+        - insert:
+            tableName: users
+            columns:
+              username: user1
+              password: $2a$10$r3xPKMnGkh/4qGZKMJcZW.ZZ5B5UdVB6Uu7sJUKFi2Lp6t8X1cILa
+              email: user1@bank.com
+              first_name: John
+              last_name: Doe
+              created_at: NOW()
+              updated_at: NOW()
+
+        - insert:
+            tableName: user_roles
+            columns:
+              user_id: 2
+              role_id: 1
+
+        - insert:
+            tableName: cards
+            columns:
+              card_number: 1234567812345678
+              card_holder: JOHN DOE
+              expiration_date: 2025-12-31
+              status: ACTIVE
+              balance: 1000.00
+              user_id: 2
+              created_at: NOW()
+              updated_at: NOW()
+
+        - insert:
+            tableName: cards
+            columns:
+              card_number: 8765432187654321
+              card_holder: JOHN DOE
+              expiration_date: 2026-06-30
+              status: ACTIVE
+              balance: 500.00
+              user_id: 2
+              created_at: NOW()
+              updated_at: NOW()
